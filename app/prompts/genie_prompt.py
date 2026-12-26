@@ -63,6 +63,7 @@ def build_turn_context(
     profile: dict | None = None,
     cart: dict | None = None,
     usuals: list[dict] | None = None,
+    weather: dict | None = None,
 ) -> str:
     """Build a compact live context block prepended to a user turn."""
     lines: list[str] = ["[LIVE CONTEXT — server-verified]"]
@@ -121,6 +122,16 @@ def build_turn_context(
                 "- Past Order Usuals (re-verify diet/allergens/is_open before suggesting): "
                 + "; ".join(usual_parts)
             )
+
+    if weather:
+        w_parts = [p for p in [weather.get("time_slot"), weather.get("ist_time"), weather.get("condition")] if p]
+        if weather.get("temp_c") is not None:
+            w_parts.append(f"{weather['temp_c']:.0f}°C")
+        cuisines_str = ", ".join(weather.get("cuisines") or [])
+        lines.append(
+            f"- Local Time & Weather: {' | '.join(w_parts)} in {weather.get('city', 'city')} "
+            f"(suggested vibe cuisines: {cuisines_str}; mention briefly on broad greetings, still honour diet/allergens/is_open)"
+        )
 
     lines.append("[/LIVE CONTEXT]")
     return "\n".join(lines)

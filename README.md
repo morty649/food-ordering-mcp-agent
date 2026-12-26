@@ -82,7 +82,8 @@ End-to-end agent evals run against `data/*.json` and live Postgres (`glm-5.3-fla
 | **M6** Evals | Done | Reproducible `evals/run_evals.py` covering 56 cases + 3 Hinglish cases; JSONL logs committed |
 | **G1–G3** Polish | Done | Streaming tool trace, past-order usuals memory, live SSE order status pushed into chat |
 | **Bonus** Voice & Hinglish | Done | Gnani Prisma v3.0 STT (`output_style=transliterate`) + Timbre v3.0 TTS, live on Render |
-| **Bonus** Group orders / Weather | Not done | Deferred |
+| **Bonus** Time & weather suggestions | Done | Live Open-Meteo weather (no API key) + IST time-slot card & context injection |
+| **Bonus** Group orders | Not done | Deferred |
 
 ## AI Usage Log
 

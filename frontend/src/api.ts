@@ -464,4 +464,17 @@ export const api = {
     }
     return res.blob();
   },
+
+  getWeatherContext: (city?: string) =>
+    requestJson<{
+      ok: boolean;
+      city: string;
+      time_slot: string;
+      ist_time: string;
+      temp_c: number | null;
+      condition: string | null;
+      headline: string;
+      cuisines: string[];
+      vibe_prompt: string;
+    }>(`/api/suggestions/context${city ? `?city=${encodeURIComponent(city)}` : ''}`),
 };

@@ -614,3 +614,13 @@ async def voice_tts(request: Request, current_user: dict[str, Any] = Depends(get
         return err
 
     return Response(content=resp.content, media_type="audio/wav")
+
+
+@router.get("/suggestions/context")
+async def suggestions_context(
+    city: str | None = Query(default=None),
+    current_user: dict[str, Any] = Depends(get_current_user),
+) -> dict[str, Any]:
+    from app.services.weather import get_weather_context
+
+    return await get_weather_context(city or current_user.get("city"))

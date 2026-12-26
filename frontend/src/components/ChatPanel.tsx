@@ -47,6 +47,15 @@ export const ChatPanel: React.FC<Props> = ({
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [ttsLoadingId, setTtsLoadingId] = useState<string | null>(null);
+  const [weather, setWeather] = useState<{
+    city: string;
+    time_slot: string;
+    ist_time: string;
+    temp_c: number | null;
+    condition: string | null;
+    headline: string;
+    vibe_prompt: string;
+  } | null>(null);
 
   const endRef = useRef<HTMLDivElement | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -56,6 +65,19 @@ export const ChatPanel: React.FC<Props> = ({
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isStreaming]);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getWeatherContext(profile.city)
+      .then((res) => {
+        if (active && res?.ok) setWeather(res);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [profile.city]);
 
   useEffect(() => {
     return () => {
@@ -211,6 +233,28 @@ export const ChatPanel: React.FC<Props> = ({
                   order preview runs through verified MCP tools.
                 </p>
               </div>
+
+              {weather && (
+                <button
+                  type="button"
+                  onClick={() => submit(weather.vibe_prompt)}
+                  className="zine-btn w-full rounded-xl bg-[#FDF4E1] hover:bg-[#F2B705]/40 px-4 py-3 flex items-center justify-between gap-3 text-left cursor-pointer"
+                >
+                  <div className="min-w-0">
+                    <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#6B2D5C]">
+                      {weather.city} · {weather.time_slot}
+                      {weather.condition ? ` · ${weather.condition}` : ''}
+                      {weather.temp_c != null ? ` · ${Math.round(weather.temp_c)}°C` : ''}
+                    </div>
+                    <div className="font-display text-sm font-bold text-[#1E1815] truncate mt-0.5">
+                      {weather.headline}
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-md bg-[#6B2D5C] text-[#FFFDF7] border border-[#1E1815] px-2.5 py-1 font-mono text-[10px] font-bold uppercase">
+                    Suggest →
+                  </span>
+                </button>
+              )}
 
               <div className="grid sm:grid-cols-2 gap-3">
                 {STARTER_PROMPTS.map((prompt, idx) => (

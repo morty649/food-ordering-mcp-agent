@@ -259,9 +259,15 @@ async def stream_chat(
         usuals = await commerce.get_user_usuals(pool, user_id, limit=3)
     except Exception:
         usuals = []
+    try:
+        from app.services.weather import get_weather_context
+
+        weather = await get_weather_context(profile.get("city"))
+    except Exception:
+        weather = None
 
     agent_input = _build_conversation_input(
-        context_block=build_turn_context(profile=profile, cart=cart, usuals=usuals),
+        context_block=build_turn_context(profile=profile, cart=cart, usuals=usuals, weather=weather),
         history=history,
         message=message,
     )
