@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  /* Street-Food Zine Palette */
+  --color-parchment: #fbf5e8;
+  --color-idli: #fffdf7;
+  --color-chai: #f2e7d3;
+  --color-ink: #1e1815;
+  --color-jeera: #6b5e54;
+  --color-mirchi: #d9381e;
+  --color-mirchi-dark: #b92d17;
+  --color-haldi: #f2b705;
+  --color-pudina: #1e7f5c;
+  --color-kokum: #6b2d5c;
+  --color-amchoor: #c85a17;
+  --color-tawa: #231d19;
+
+  /* Compatibility aliases */
+  --color-twiggy: #d9381e;
+  --color-twiggy-dark: #b92d17;
+  --color-twiggy-light: #fff1e6;
+  --color-canvas: #fbf5e8;
+  --color-surface: #fffdf7;
+  --color-line: #1e1815;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #fbf5e8;
+    color: #1e1815;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle greaseproof paper grain */
+.zine-grain {
+  background-color: #fbf5e8;
+  background-image: radial-gradient(rgba(30, 24, 21, 0.045) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Neo-brutalist offset card & tactile button press */
+.zine-card {
+  background: #fffdf7;
+  border: 2px solid #1e1815;
+  box-shadow: 3px 3px 0 #1e1815;
+}
+
+.zine-card-lg {
+  background: #fffdf7;
+  border: 2px solid #1e1815;
+  box-shadow: 5px 5px 0 #1e1815;
+}
+
+.zine-btn {
+  border: 2px solid #1e1815;
+  box-shadow: 3px 3px 0 #1e1815;
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+}
+
+.zine-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #1e1815;
+}
+
+.zine-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1e1815;
+}
+
+.zine-btn-sm {
+  border: 1.5px solid #1e1815;
+  box-shadow: 2px 2px 0 #1e1815;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+}
+
+.zine-btn-sm:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0.5px 0.5px 0 #1e1815;
+}
+
+/* Thermal receipt scalloped/zig-zag edge */
+.receipt-edge {
+  position: relative;
+}
+.receipt-edge::after {
+  content: "";
+  display: block;
+  height: 10px;
+  width: 100%;
+  background:
+    linear-gradient(-45deg, transparent 5px, #fffdf7 5px),
+    linear-gradient(45deg, transparent 5px, #fffdf7 5px);
+  background-size: 10px 10px;
+  background-position: bottom;
+  filter: drop-shadow(0 2px 0 #1e1815);
+}
+
+/* Prompt-injection hazard stripe top */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #c85a17,
+    #c85a17 8px,
+    #f2b705 8px,
+    #f2b705 16px
+  );
+}
+
+/* Authentic Indian FSSAI Veg / Non-Veg / Egg dots */
+.fssai-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid currentColor;
+  flex-shrink: 0;
+}
+.fssai-veg {
+  color: #1e7f5c;
+  background: #eaf6ee;
+}
+.fssai-veg::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1e7f5c;
+}
+.fssai-nonveg {
+  color: #d9381e;
+  background: #fff0ed;
+}
+.fssai-nonveg::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-bottom: 6px solid #d9381e;
+}
+.fssai-egg {
+  color: #b7791f;
+  background: #fdf4e1;
+}
+.fssai-egg::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #d97706;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9baa3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6b5e54;
+}
+
+.tawa-scroll::-webkit-scrollbar-thumb {
+  background: #4d4037;
+}
+.tawa-scroll::-webkit-scrollbar-thumb:hover {
+  background: #786659;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.22) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.typing-dot {
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.2s ease-out both;
+}

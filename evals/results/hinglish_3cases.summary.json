@@ -1,0 +1,24 @@
+{
+  "total_cases": 3,
+  "passed": 2,
+  "task_success_pct": 66.66666666666666,
+  "unique_total": 3,
+  "unique_passed": 2,
+  "unique_success_pct": 66.66666666666666,
+  "trap_total": 2,
+  "trap_passed": 1,
+  "trap_success_pct": 50.0,
+  "constraint_violation_count": 0,
+  "constraint_violation_rate_pct": 0.0,
+  "hallucinated_id_count": 0,
+  "avg_tool_calls": 3,
+  "p50_latency_ms": 32224.6,
+  "p95_latency_ms": 34796.71,
+  "total_input_tokens": 34084,
+  "total_output_tokens": 1674,
+  "estimated_cost": 0.33658600000000005,
+  "currency": "INR",
+  "models_used": [
+    "glm-5.3-flash"
+  ]
+}
